@@ -1,0 +1,6 @@
+@NestedComplexFluentValidationImplementation_HostAddress = http://localhost:5195
+
+GET {{NestedComplexFluentValidationImplementation_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
