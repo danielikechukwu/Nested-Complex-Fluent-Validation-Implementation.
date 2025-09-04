@@ -16,16 +16,15 @@ namespace NestedComplexFluentValidationImplementation.Validators
             // -------------------------
             // Validate the CustomerId property:
             // -------------------------
-
             RuleFor(o => o.CustomerId)
-                .GreaterThan(0) // Ensure that the CustomerId is greater than 0
-                .WithMessage("CustomerId must be greater than 0.")
+                .GreaterThan(0).WithMessage("CustomerId must be greater than 0.")
                 .MustAsync(async (customerId, cancellationToken) =>
                 {
                     // Check asynchronously if a customer with the given CustomerId exists in the database
                     return await _context.Customers.AnyAsync(u => u.Id == customerId, cancellationToken);
                 })
                 .WithMessage("Invalid Customer"); // Provide an error message if the customer does not exist
+
             // -------------------------
             // Validate the ShippingAddressId when it is provided (i.e., when it's greater than 0):
             // -------------------------
@@ -59,6 +58,7 @@ namespace NestedComplexFluentValidationImplementation.Validators
                         // Use SetValidator to attach the AddressDTOValidator to the NewAddress property
                         .SetValidator(new AddressDTOValidator());
                 });
+
             // -------------------------
             // Validate the OrderItems collection:
             // -------------------------
