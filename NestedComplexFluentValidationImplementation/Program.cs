@@ -1,8 +1,21 @@
+using Microsoft.EntityFrameworkCore;
+using NestedComplexFluentValidationImplementation.Data;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 
-builder.Services.AddControllers();
+builder.Services.AddControllers()
+    .AddJsonOptions(options =>
+    {
+        options.JsonSerializerOptions.PropertyNamingPolicy = null; // Keep property names as defined in the model
+    });
+
+builder.Services.AddDbContext<NestedComplexFluentValidationDbContext>(options =>
+{
+    options.UseSqlServer(builder.Configuration.GetConnectionString("NestedComplexFluentValidationDBConnection"));
+});
+
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
